@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>vFootball Predictor App</title>
+
+        <!--Here is where I'm gonna link the CSS -->
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>vFootball Predictor App</h1>
+        <p>Welcome to the vFootball Predictor App! This application allows you to predict the outcomes of football matches using advanced algorithms and data analysis. Whether you're a fan looking to make informed bets or just want to test your football knowledge, our app has got you covered.</p>
+        <p>To get started, simply enter the teams you want to predict the outcome for, and our app will provide you with insights and predictions based on historical data, player performance, and other relevant factors. You can also explore various statistics and trends to enhance your understanding of the game.</p>
+        <p>Our vFootball Predictor App is designed to be user-friendly and accessible to everyone, regardless of your level of football expertise. So why wait? Start predicting and enjoy the thrill of the game with our powerful prediction tools!</p> 
+
+        <div class = "card">
+            <input type="text" id="teamAName" placeholder="Home Team Name">
+            <input type="text" id="teamBName" placeholder="Away Team Name">
+
+            <input type="text" id="teamAScored" placeholder="Team A Goals Scored">
+            <input type="text" id="teamBConceded" placeholder="Team B Goals Conceded">
+
+            <input type="text" id="teamBScored" placeholder="Team B Goals Scored">
+            <input type="text" id="teamAConceded" placeholder="Team A Goals Conceded">
+
+            <input type="text" id="teamAHomeGoals" placeholder="Team A Home Goals">
+            <input type="text" id="teamAAwayGoals" placeholder="Team A Away Goals">
+
+            <button onclick="predictScore()">Predict Score </button>
+        </div>
+
+        <div class="score-card" id="scoreCard">
+            <div class="teams">
+                <span id="homeName"></span>
+                <span>VS</span>
+                <span id="awayName"></span>
+            </div>
+
+            <div class="score" id="scoreResult"></div>
+
+            <div class="market">
+                <p id="boostResult"></p>
+                <p id="winProb"></p>
+                <p id="overUnder"></p>
+                <p id="btts"></p>
+            </div>
+        </div>
+
+        <!--Link for the JS page-->
+        <script src="app.js"></script>
+        
+    </body>
+</html>
