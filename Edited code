@@ -1,0 +1,12 @@
+for the row edited   
+    let row = `
+        <tr>
+            <td>${teamAName} vs ${teamBName}</td>
+            <td>${scoreA} - ${scoreB}</td>
+            <td>${winProb}%</td>
+            <td>${overUnder}</td>
+            <td>${btts}</td>
+        </tr>
+    `;
+    document.getElementById("historyTable").innerHTML += row;
+

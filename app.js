@@ -34,8 +34,8 @@ function predictScore() {
     let expectedB = 
         ((average(teamBScored) + average(teamAConceded)) /2);
     
-    let scoreA = Math.round(expectedA);
-    let scoreB = Math.round(expectedB);
+    let scoreA = Math.round(expectedA + (Math.random() - 0.5));
+    let scoreB = Math.round(expectedB + (Math.random() - 0.5));
 
     let totalGoals = scoreA + scoreB;
 
@@ -60,4 +60,52 @@ function predictScore() {
     document.getElementById("btts").innerText = `btts: ${btts}`;
 
     document.getElementById("scoreCard").style.display = "block";
+
+    // Add prediction to history
+
+    const tbody = document.getElementById("historyBody");
+    const tr = tbody.insertRow();
+    tr.innerHTML = `
+            <td>${teamAName} vs ${teamBName}</td>
+            <td>${scoreA} - ${scoreB}</td>
+            <td>${winProb}%</td>
+            <td>${overUnder}</td>
+            <td>${btts}</td>`;
+
+    let prediction = {
+        match: `${teamAName} vs ${teamBName}`,
+        score: `${scoreA} - ${scoreB}`,
+        winProb: `${winProb}%`,
+        market: overUnder,
+        btts: btts
+    }
+
+    let history = JSON.parse(localStorage.getItem("predictionHistory")) || [];
+    history.push(prediction);
+
+    localStorage.setItem("predictionHistory", JSON.stringify(history));
+
+    loadhistory();
 }
+
+function loadHistory() {
+    let history = JSON.parse(localStorage.getItem("predictionHistory")) || [];
+
+    let historyBody = document.getElementById("historyBody");
+    historyBody.innerHTML = "";
+
+    history.forEach(item => {
+        let row = `
+            <tr>
+                <td>${item.match}</td>
+                <td>${item.score}</td>
+                <td>${item.winProb}</td>
+                <td>${item.market}</td>
+                <td>${item.btts}</td>
+        `;
+
+        historyBody.innerHTML += row;
+    });
+}
+
+window.onload = loadHistory

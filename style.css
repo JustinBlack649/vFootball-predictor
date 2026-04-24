@@ -13,12 +13,18 @@ h1 {
     margin-bottom: 20px;
 }
 
+h4 {
+    color: #0fbe26;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
 .card, .score-card {
     background: #1c1c1c;
     padding: 20px;
     margin-top: 20px;
     border-radius: 12px;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.08)
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.08);
 }
 
 input, button {
@@ -69,4 +75,31 @@ button:hover {
 
 .market p {
     margin: 8px 0;
+}
+
+.history-card {
+    margin-top: 20px;
+    padding: 20px;
+    background: #1c1c1c;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #333;
+    text-align: center;
+}
+
+th {
+    font-weight: bold;
+}
+
+tr:hover {
+    background: #222;
 }
